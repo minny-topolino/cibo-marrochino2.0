@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇲🇦 Sapori del Marocco</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(-45deg,#c1272d,#006233,#c1272d,#006233);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Navbar */
+nav{
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:600;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffd700;
+}
+
+/* Header */
+header{
+text-align:center;
+padding:120px 20px 60px;
+animation:fadeIn 2s ease;
+}
+
+header h1{
+font-size:3em;
+}
+
+.flag{
+width:150px;
+margin-top:20px;
+animation:wave 3s infinite ease-in-out;
+}
+
+@keyframes wave{
+0%{transform:rotate(0deg);}
+50%{transform:rotate(5deg);}
+100%{transform:rotate(0deg);}
+}
+
+main{
+padding:30px;
+max-width:1200px;
+margin:auto;
+}
+
+section{
+background:rgba(255,255,255,0.1);
+margin:40px 0;
+padding:25px;
+border-radius:20px;
+opacity:0;
+transform:translateY(50px);
+transition:all 0.8s ease;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+section:hover{
+box-shadow:0 0 25px #ffd700;
+transform:scale(1.03);
+}
+
+h2{
+color:#ffd700;
+margin-bottom:15px;
+}
+
+img{
+width:100%;
+max-width:500px;
+border-radius:20px;
+display:block;
+margin:20px auto;
+transition:0.4s;
+}
+
+img:hover{
+transform:scale(1.05) rotate(2deg);
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#006233;
+margin-top:50px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* Stelle animate */
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:moveStars 60s linear infinite;
+z-index:-1;
+}
+
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+@media(max-width:768px){
+header h1{font-size:2em;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- Musica di sottofondo -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0b9f7c6e5c.mp3?filename=arabic-traditional-music-110624.mp3" type="audio/mpeg">
+</audio>
+
+<nav>
+<a href="#couscous">Couscous</a>
+<a href="#tagine">Tagine</a>
+<a href="#pastilla">Pastilla</a>
+<a href="#harira">Harira</a>
+</nav>
+
+<header>
+<h1>🇲🇦 Sapori Magici del Marocco 🇲🇦</h1>
+<p>Un viaggio nei profumi e nei colori della cucina marocchina</p>
+<img class="flag" src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Flag_of_Morocco.svg">
+</header>
+
+<main>
+
+<section id="couscous">
+<h2>Couscous</h2>
+<img src="images/image copy.png">
+<p>Il piatto nazionale del Marocco con verdure, spezie e carne.</p>
+</section>
+
+<section id="tagine">
+<h2>Tagine di Pollo</h2>
+<img src="images/image copy 2.png">
+<p>Stufato lento con olive e limoni confit.</p>
+</section>
+
+<section id="pastilla">
+<h2>Pastilla</h2>
+<img src="images/image copy 4.png">
+<p>Torta dolce-salata con mandorle e spezie.</p>
+</section>
+
+<section id="harira">
+<h2>Harira</h2>
+<img src="images/harira.jpg">
+<p>Zuppa tradizionale servita durante il Ramadan.</p>
+</section>
+
+<section>
+<h2>Zaalouk</h2>
+<img src="images/zaalouk.jpg">
+<p>Insalata di melanzane speziata.</p>
+</section>
+
+<section>
+<h2>Msemen</h2>
+<img src="images/msemen.jpg">
+<p>Pane tradizionale con miele.</p>
+</section>
+
+<section>
+<h2>Tagine di Agnello</h2>
+<img src="images/lamb-tagine.jpg">
+<p>Con prugne, mandorle e spezie dolci.</p>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Sapori del Marocco 🇲🇦✨</p>
+</footer>
+
+<script>
+
+/* Animazione comparsa allo scroll */
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+const top = sec.getBoundingClientRect().top;
+if(top < window.innerHeight - 100){
+sec.classList.add("show");
+}
+});
+});
+
+</script>
+
+</body>
+</html>
